@@ -1,0 +1,85 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:07.980
+Here, you send virtual machine backups to an Amazon S3 bucket, then restore one as a new virtual machine.
+
+00:00:07.980 --> 00:00:13.500
+In Advanced, Settings, the backup-target setting is empty, so backups have nowhere to go yet.
+
+00:00:13.500 --> 00:00:15.790
+Open its action menu,
+
+00:00:15.790 --> 00:00:18.920
+and select Edit Setting to configure the target.
+
+00:00:18.920 --> 00:00:21.940
+Choose S3 as the type.
+
+00:00:21.940 --> 00:00:27.580
+Leave the endpoint empty. For Amazon S3, the bucket region is enough to find the service.
+
+00:00:27.580 --> 00:00:31.840
+Enter the name of the S3 bucket, abonilla-hvd-backups,
+
+00:00:31.840 --> 00:00:36.230
+and its region, us-east-2, the same region as the cluster.
+
+00:00:36.230 --> 00:00:41.060
+Enter the access key ID of an IAM user that can write to this bucket,
+
+00:00:41.060 --> 00:00:44.730
+and its secret access key. The field is masked.
+
+00:00:44.730 --> 00:00:48.240
+Select Save to store the backup target.
+
+00:00:48.240 --> 00:00:52.640
+Select Test connection to check that the cluster can reach the bucket.
+
+00:00:52.640 --> 00:00:55.290
+The connection test succeeds.
+
+00:00:55.290 --> 00:01:03.350
+On the Virtual Machines page, open the action menu of demo-b-bk. Its disk is a Longhorn V1 volume, which backups support.
+
+00:01:03.350 --> 00:01:07.940
+Select Take Backup to back up the running virtual machine.
+
+00:01:07.940 --> 00:01:12.320
+Name the backup demo-b-backup and keep the default options.
+
+00:01:12.320 --> 00:01:15.350
+Select Create to start the backup.
+
+00:01:15.350 --> 00:01:19.030
+In the menu, open Backup and Snapshots,
+
+00:01:19.030 --> 00:01:23.100
+and select Virtual Machine Backups.
+
+00:01:23.100 --> 00:01:29.490
+The backup is Ready. Its data now sits in the S3 bucket in us-east-2, outside the cluster.
+
+00:01:29.490 --> 00:01:33.080
+To restore it, select Restore Backup.
+
+00:01:33.080 --> 00:01:38.760
+Create new restores the backup as a separate virtual machine and leaves the original untouched.
+
+00:01:38.760 --> 00:01:41.610
+Choose the demo namespace,
+
+00:01:41.610 --> 00:01:44.870
+name the new virtual machine demo-b-restored,
+
+00:01:44.870 --> 00:01:48.120
+and pick the backup to restore from.
+
+00:01:48.120 --> 00:01:53.110
+Select Create to start the restore.
+
+00:01:53.110 --> 00:01:59.910
+The volumes are restored from Amazon S3, and the new virtual machine runs next to the original.
+
+00:01:59.910 --> 00:02:09.310
+The backup lives in Amazon S3, outside the cluster, and the restored copy is running. Next, you spread virtual machines across availability zones.

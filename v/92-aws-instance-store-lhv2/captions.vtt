@@ -1,0 +1,76 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:10.630
+Add the local NVMe instance storage of an Amazon EC2 host to Longhorn V2, then run a virtual machine on the fast lhv2-nvme storage class.
+
+00:00:10.630 --> 00:00:20.740
+Nine hosts already use their NVMe instance storage for Longhorn V2. abonilla-hvd-a4 does not yet, so its storage shows only the EBS root disk.
+
+00:00:20.740 --> 00:00:26.330
+Open the action menu of abonilla-hvd-a4 and select Edit Config.
+
+00:00:28.340 --> 00:00:34.270
+On the Storage tab, the only disk is the default disk on the Amazon EBS root volume.
+
+00:00:34.270 --> 00:00:39.380
+Select Add Disk to list the unused disks on this host.
+
+00:00:39.380 --> 00:00:46.580
+Choose /dev/nvme1n1, the 885-gigabyte NVMe instance storage of the EC2 instance.
+
+00:00:46.580 --> 00:00:54.790
+Change the provisioner to Longhorn V2. Its SPDK data engine uses the whole raw disk, without a file system.
+
+00:00:54.790 --> 00:01:00.680
+Select Save. The cluster adds the disk to Longhorn on this host.
+
+00:01:00.680 --> 00:01:05.830
+Disk tags can be set once the disk exists. Open Edit Config again.
+
+00:01:09.890 --> 00:01:14.800
+On the Storage tab, select Add Disk Tag under the new NVMe disk.
+
+00:01:14.800 --> 00:01:24.900
+Enter lhv2, the same tag the other hosts use. The lhv2-nvme storage class places replicas only on disks with this tag.
+
+00:01:24.900 --> 00:01:29.010
+Select Save to store the tag.
+
+00:01:29.010 --> 00:01:32.090
+Open the host to check the result.
+
+00:01:32.090 --> 00:01:34.290
+Select the Storage tab.
+
+00:01:34.290 --> 00:01:42.760
+The NVMe disk is provisioned by Longhorn V2, tagged lhv2, and schedulable. All ten hosts now contribute instance storage.
+
+00:01:42.760 --> 00:01:48.850
+Now create a virtual machine on this tier. Open Virtual Machines and select Create.
+
+00:01:50.900 --> 00:01:53.750
+Choose the demo namespace,
+
+00:01:53.750 --> 00:01:56.820
+and name the virtual machine demo-a-nvme.
+
+00:01:56.820 --> 00:01:59.260
+Give it one virtual CPU
+
+00:01:59.260 --> 00:02:01.520
+and two gigabytes of memory.
+
+00:02:01.520 --> 00:02:04.320
+On the Volumes tab, pick the boot image.
+
+00:02:04.320 --> 00:02:12.290
+Select the openSUSE Leap image stored on lhv2-nvme. The root disk is cloned from it on the same storage class.
+
+00:02:12.290 --> 00:02:17.950
+Select Create to start the virtual machine.
+
+00:02:17.950 --> 00:02:26.320
+demo-a-nvme is running. Its disk is a Longhorn V2 volume with three replicas on NVMe instance storage.
+
+00:02:26.320 --> 00:02:38.019
+The new disk joins the lhv2-nvme pool, and its three replicas keep data safe if an instance stops. Next, you run virtual machine disks on Amazon EBS.

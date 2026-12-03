@@ -1,0 +1,55 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:09.510
+Which storage should a virtual machine use on AWS? Compare the four storage classes on this cluster, what backs each one, and where each fits.
+
+00:00:09.510 --> 00:00:17.290
+Storage Classes, under Advanced, lists four AWS tiers next to the built-in Longhorn classes on the Amazon EBS root disks.
+
+00:00:17.290 --> 00:00:22.340
+Open lhv2-nvme first, the tier on local disks.
+
+00:00:22.340 --> 00:00:27.790
+It uses the Longhorn V2 data engine on the local NVMe instance storage of each host.
+
+00:00:27.790 --> 00:00:34.850
+Three replicas on disks tagged lhv2 protect the data, because instance storage is lost when an EC2 instance stops.
+
+00:00:34.850 --> 00:00:42.160
+In the benchmark, it reached about 21,000 random-write IOPS, with live migration and fast linked clones.
+
+00:00:42.160 --> 00:00:46.170
+Go back to the list and open fsxn-iscsi.
+
+00:00:48.360 --> 00:00:57.190
+The NetApp Trident driver creates iSCSI volumes on Amazon FSx for NetApp ONTAP, a Multi-AZ file system, with backend ontap-san.
+
+00:00:57.190 --> 00:01:06.330
+It was the fastest tier, about 28,000 IOPS and the best database result, and its shared block volumes live-migrate across zones.
+
+00:01:06.330 --> 00:01:10.400
+Go back once more and open ebs-gp3.
+
+00:01:12.440 --> 00:01:22.230
+The Amazon EBS driver creates gp3 volumes with 3,000 provisioned IOPS and 125 megabytes per second, and that is the ceiling.
+
+00:01:22.230 --> 00:01:31.610
+On Customize, the volume is provisioned only when a virtual machine uses it. It stays in that zone and attaches to one host, so no live migration.
+
+00:01:31.610 --> 00:01:34.930
+Finally, go back and open the efs class.
+
+00:01:36.940 --> 00:01:44.440
+The Amazon EFS driver creates an access point per volume on one elastic file system, shared by every host.
+
+00:01:44.440 --> 00:01:52.220
+Sync writes took almost nine milliseconds, so keep EFS for shared files and low-traffic disks, not busy virtual machines.
+
+00:01:52.220 --> 00:01:58.110
+When you create a volume or a virtual machine disk, you pick the tier from the Storage Class list.
+
+00:01:58.110 --> 00:02:03.380
+All four AWS tiers appear here, next to the Longhorn classes.
+
+00:02:03.380 --> 00:02:16.585
+Use lhv2-nvme or fsxn-iscsi for most virtual machine disks, ebs-gp3 for pinned single-zone disks, and efs for shared files. Next, you add instance-store NVMe to Longhorn V2.

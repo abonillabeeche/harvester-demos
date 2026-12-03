@@ -1,0 +1,61 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:08.420
+Move a running virtual machine's disk from Longhorn V2 on local NVMe instance storage to FSx for NetApp ONTAP, without stopping the guest.
+
+00:00:08.420 --> 00:00:17.010
+The running virtual machine demo-b-smig boots from demo-b-smig-disk-0, a Longhorn V2 volume on the hosts' NVMe instance storage.
+
+00:00:17.010 --> 00:00:22.020
+First, create the target volume. Select Create on the Volumes page.
+
+00:00:22.020 --> 00:00:25.870
+Use the same namespace as the virtual machine,
+
+00:00:25.870 --> 00:00:29.940
+and name the volume demo-b-smig-fsxn.
+
+00:00:29.940 --> 00:00:36.230
+Choose the fsxn-iscsi storage class, backed by FSx for NetApp ONTAP.
+
+00:00:36.230 --> 00:00:40.010
+Set the size to ten gigabytes, the same as the source volume.
+
+00:00:40.010 --> 00:00:43.200
+Select Create to provision the new volume.
+
+00:00:43.200 --> 00:00:47.050
+The new volume is ready and not attached to any virtual machine yet.
+
+00:00:47.050 --> 00:00:50.020
+Now open the Virtual Machines page.
+
+00:00:50.020 --> 00:00:54.040
+Open the action menu of demo-b-smig,
+
+00:00:54.040 --> 00:00:56.800
+and select Storage Migration.
+
+00:00:56.800 --> 00:01:03.090
+For the source volume, choose demo-b-smig-disk-0, the Longhorn V2 disk.
+
+00:01:03.090 --> 00:01:10.870
+For the target, choose demo-b-smig-fsxn. The list shows only volumes that no virtual machine uses.
+
+00:01:10.870 --> 00:01:15.450
+Select Apply to start the storage migration.
+
+00:01:15.450 --> 00:01:23.310
+The virtual machine live-migrates to another host while its disk is copied to the new volume.
+
+00:01:23.310 --> 00:01:27.980
+The migration is complete. The virtual machine kept running and now runs on a different host.
+
+00:01:27.980 --> 00:01:32.510
+Check the Volumes page to see which volume the guest uses now.
+
+00:01:32.510 --> 00:01:40.690
+demo-b-smig-fsxn, on the fsxn-iscsi storage class, is now the disk of demo-b-smig.
+
+00:01:40.690 --> 00:01:49.193
+The disk now lives on FSx for NetApp ONTAP and the guest never stopped. Next, you back up virtual machines to Amazon S3.

@@ -1,0 +1,85 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:09.790
+Run a virtual machine on Amazon EBS: its root disk is a gp3 volume, and you hot-plug a second gp3 volume while it runs.
+
+00:00:09.790 --> 00:00:15.050
+From the Virtual Machines page, select Create to build a new virtual machine.
+
+00:00:15.050 --> 00:00:17.910
+Choose the demo namespace,
+
+00:00:17.910 --> 00:00:21.490
+and name the virtual machine demo-b-ebs.
+
+00:00:21.490 --> 00:00:24.090
+Give it one virtual CPU,
+
+00:00:24.090 --> 00:00:26.350
+and two gigabytes of memory.
+
+00:00:26.350 --> 00:00:29.270
+On the Volumes tab, choose the boot image.
+
+00:00:29.270 --> 00:00:36.750
+Select the openSUSE Leap 16.0 image that lives on the ebs-gp3 storage class.
+
+00:00:36.750 --> 00:00:43.220
+Keep the ten gigabyte root disk. It becomes an EBS gp3 volume, cloned from the image.
+
+00:00:43.220 --> 00:00:48.590
+Keep the management network and select Create.
+
+00:00:48.590 --> 00:00:55.410
+The EBS volume is created in the availability zone of the chosen host and attached there. The virtual machine is running.
+
+00:00:55.410 --> 00:01:00.140
+Now add a data disk. On the Volumes page, select Create.
+
+00:01:00.140 --> 00:01:03.740
+Use the namespace of the virtual machine,
+
+00:01:03.740 --> 00:01:07.250
+and name the volume demo-b-ebs-data.
+
+00:01:07.250 --> 00:01:11.620
+Choose the ebs-gp3 storage class.
+
+00:01:11.620 --> 00:01:14.320
+Set the size to two gigabytes.
+
+00:01:14.320 --> 00:01:24.100
+Select Create with DataVolume. The access mode then comes from the storage profile: read-write-once, which is what EBS gp3 supports.
+
+00:01:24.100 --> 00:01:27.150
+Select Create to add the volume.
+
+00:01:27.150 --> 00:01:35.410
+The volume waits for its first consumer. EBS volumes live in one availability zone, so it is created only once a virtual machine uses it.
+
+00:01:35.410 --> 00:01:41.080
+On the Virtual Machines page, open the action menu of demo-b-ebs.
+
+00:01:41.080 --> 00:01:48.940
+The menu has no Migrate entry. An EBS volume attaches to one instance in one zone, so this virtual machine cannot live-migrate.
+
+00:01:48.940 --> 00:01:53.450
+Select Add Volume to hot-plug a disk into the running guest.
+
+00:01:53.450 --> 00:01:57.430
+Enter data as the name of the disk inside the virtual machine,
+
+00:01:57.430 --> 00:02:01.900
+and choose the volume demo-b-ebs-data.
+
+00:02:01.900 --> 00:02:05.780
+Select Apply to attach the volume without a restart.
+
+00:02:05.780 --> 00:02:10.880
+Return to the Volumes page to check the result.
+
+00:02:10.880 --> 00:02:21.280
+The data volume is now Bound and in use by demo-b-ebs, next to its root disk. Both are gp3 volumes from the Amazon EBS CSI driver.
+
+00:02:21.280 --> 00:02:29.327
+The virtual machine runs on two EBS gp3 volumes. Next, you run a virtual machine on FSx for NetApp ONTAP.

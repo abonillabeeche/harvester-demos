@@ -1,0 +1,73 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:09.940
+Learn how to keep replicas of an application in different AWS availability zones with an anti-affinity rule on the zone label, so one zone outage stops only one of them.
+
+00:00:09.940 --> 00:00:18.840
+Two web servers were created earlier: demo-a-web-1 runs on an a host in us-east-2a, and demo-a-web-2 on a b host in us-east-2b.
+
+00:00:18.840 --> 00:00:23.250
+Create the third web server. Select Create.
+
+00:00:23.250 --> 00:00:26.110
+Choose the demo namespace,
+
+00:00:26.110 --> 00:00:28.490
+and name it demo-a-web-3.
+
+00:00:28.490 --> 00:00:30.870
+Give it one virtual CPU
+
+00:00:30.870 --> 00:00:33.140
+and two gigabytes of memory.
+
+00:00:33.140 --> 00:00:35.880
+On the Volumes tab, pick the boot image.
+
+00:00:35.880 --> 00:00:45.770
+Select the Leap image on fsxn-iscsi. FSx for NetApp ONTAP is reachable from every zone, so the disk does not limit placement.
+
+00:00:45.770 --> 00:00:50.160
+Open the Virtual Machine Scheduling tab, where rules refer to other virtual machines.
+
+00:00:50.160 --> 00:00:52.320
+Add a workload selector.
+
+00:00:52.320 --> 00:00:57.180
+Set the type to Anti-Affinity, and keep the priority Required.
+
+00:00:57.180 --> 00:01:00.490
+Add a rule that selects the other two web servers.
+
+00:01:00.490 --> 00:01:06.070
+Use the label harvesterhci.io/vmName, which every virtual machine carries.
+
+00:01:06.070 --> 00:01:11.250
+Keep the operator in list, and enter demo-a-web-1 and demo-a-web-2.
+
+00:01:11.250 --> 00:01:19.640
+The topology key makes the difference: with topology.kubernetes.io/zone, the new virtual machine must not share a zone with them.
+
+00:01:19.640 --> 00:01:25.330
+Select Create to schedule the virtual machine.
+
+00:01:25.330 --> 00:01:33.100
+demo-a-web-3 is running on a c host. Zones a and b were ruled out, so us-east-2c was the only choice.
+
+00:01:33.100 --> 00:01:37.520
+To confirm the zone, open the Hosts page and find that host.
+
+00:01:37.520 --> 00:01:40.900
+Search for the host name of demo-a-web-3.
+
+00:01:40.900 --> 00:01:45.650
+Open the host, then open its action menu and select Edit Config.
+
+00:01:51.790 --> 00:02:01.170
+On the Labels tab, topology.kubernetes.io/zone reads us-east-2c. The three web servers now run in three different zones.
+
+00:02:01.170 --> 00:02:07.200
+Select Cancel to leave the host unchanged and return to the host list.
+
+00:02:07.200 --> 00:02:14.517
+Each web server now runs in its own availability zone, and the rule also applies when they restart or migrate.

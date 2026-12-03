@@ -1,0 +1,49 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:10.910
+Here, you tour a SUSE Virtualization cluster whose ten hosts are Amazon EC2 instances with nested virtualization, spread across three availability zones.
+
+00:00:10.910 --> 00:00:17.500
+The dashboard counts ten hosts. Each one is an Amazon EC2 instance in the us-east-2 region.
+
+00:00:17.500 --> 00:00:23.950
+Capacity adds up the CPU, memory, and storage of all ten instances, as with any other cluster.
+
+00:00:23.950 --> 00:00:28.090
+Open the Hosts page to see each instance as a host.
+
+00:00:28.090 --> 00:00:35.390
+The letter in each name marks its availability zone: four hosts in zone a, and three each in zones b and c.
+
+00:00:35.390 --> 00:00:44.860
+Most hosts have sixteen virtual CPUs and 64 gigabytes of memory. b2 and b3 are memory-optimized instances with twice as much.
+
+00:00:44.860 --> 00:00:49.740
+Open abonilla-hvd-a3 to look at one host in detail.
+
+00:00:49.740 --> 00:00:55.560
+Basics shows the host IP, operating system, and how much of its CPU and memory is reserved and used.
+
+00:00:55.560 --> 00:01:00.070
+The Storage tab lists the disks that hold virtual machine volumes.
+
+00:01:00.070 --> 00:01:06.470
+The default disk sits on the host's Amazon EBS root volume and serves Longhorn V1 volumes.
+
+00:01:06.470 --> 00:01:13.570
+The second disk is the instance's local NVMe instance storage, added as a Longhorn V2 disk with the tag lhv2.
+
+00:01:13.570 --> 00:01:17.910
+To see the zone labels, open the action menu and select Edit Config.
+
+00:01:19.920 --> 00:01:26.400
+The Labels tab shows the topology labels the cluster uses to place volumes and virtual machines.
+
+00:01:26.400 --> 00:01:35.390
+topology.kubernetes.io/zone is us-east-2a for this host. Scheduling rules and storage classes can use it to spread workloads across zones.
+
+00:01:35.390 --> 00:01:41.440
+Select Cancel to leave the host unchanged and return to the host list.
+
+00:01:41.440 --> 00:01:52.366
+Every host carries its zone label and two disks: Amazon EBS for the system, and NVMe instance storage for fast volumes. Next, you choose a storage tier.

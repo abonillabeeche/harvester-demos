@@ -1,0 +1,46 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:08.580
+How do you move a running virtual machine to another availability zone? Put its disk on FSx for NetApp ONTAP, then live-migrate it.
+
+00:00:08.580 --> 00:00:17.850
+The root disk of demo-b-fsxn uses the fsxn-iscsi storage class: a LUN on FSx for NetApp ONTAP, reached over iSCSI through NetApp Trident.
+
+00:00:17.850 --> 00:00:23.110
+The file system is deployed Multi-AZ, so every host in every zone can reach this disk.
+
+00:00:23.110 --> 00:00:29.100
+The virtual machine runs on abonilla-hvd-a2, a host in availability zone us-east-2a.
+
+00:00:29.100 --> 00:00:32.810
+Open the action menu of the virtual machine,
+
+00:00:32.810 --> 00:00:36.320
+and select Migrate to start a live migration.
+
+00:00:36.320 --> 00:00:44.170
+Choose abonilla-hvd-c1 as the target, a host in a different availability zone, us-east-2c.
+
+00:00:44.170 --> 00:00:49.060
+Select Apply to start the migration.
+
+00:00:49.060 --> 00:00:57.920
+The memory is copied across zones while the guest keeps running, and the disk stays where it is. The virtual machine now runs on abonilla-hvd-c1.
+
+00:00:57.920 --> 00:01:02.910
+Open abonilla-hvd-c1 on the Hosts page to confirm its zone.
+
+00:01:02.910 --> 00:01:08.350
+Open the action menu and select Edit Config to see the host labels.
+
+00:01:10.350 --> 00:01:14.400
+On the Labels tab, find the topology zone label.
+
+00:01:14.400 --> 00:01:21.780
+topology.kubernetes.io/zone is us-east-2c. The virtual machine changed availability zones without a restart.
+
+00:01:21.780 --> 00:01:26.910
+Select Cancel to leave the host unchanged.
+
+00:01:26.910 --> 00:01:35.767
+The virtual machine moved from zone a to zone c without stopping. Next, you move a disk between AWS storage tiers.
