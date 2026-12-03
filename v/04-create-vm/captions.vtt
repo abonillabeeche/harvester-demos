@@ -1,37 +1,37 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:11.880
+00:00:00.000 --> 00:00:10.480
 Here, you create a Linux virtual machine in SUSE Virtualization from a cloud image, choose how many CPUs and how much memory it gets, and watch it start.
 
-00:00:11.880 --> 00:00:15.890
+00:00:10.480 --> 00:00:14.490
 From the Virtual Machines page, select Create.
 
-00:00:15.890 --> 00:00:20.490
+00:00:14.490 --> 00:00:19.090
 Choose the namespace the virtual machine belongs to.
 
-00:00:20.490 --> 00:00:22.390
+00:00:19.090 --> 00:00:20.990
 Give it a name.
 
-00:00:22.390 --> 00:00:25.020
+00:00:20.990 --> 00:00:23.620
 Set two virtual CPUs,
 
-00:00:25.020 --> 00:00:27.720
+00:00:23.620 --> 00:00:26.320
 and four gigabytes of memory.
 
-00:00:27.720 --> 00:00:31.060
+00:00:26.320 --> 00:00:29.660
 On the Volumes tab, pick the boot disk.
 
-00:00:31.060 --> 00:00:39.660
+00:00:29.660 --> 00:00:38.260
 Select the openSUSE Leap cloud image. The root disk is created from it, ten gigabytes by default.
 
-00:00:39.660 --> 00:00:47.800
+00:00:38.260 --> 00:00:46.400
 The Networks tab already has one interface on the management network, which is enough for this virtual machine.
 
-00:00:47.800 --> 00:00:51.850
+00:00:46.400 --> 00:00:50.450
 Select Create.
 
-00:00:51.850 --> 00:01:02.560
+00:00:50.450 --> 00:01:01.160
 SUSE Virtualization pulls the image into a volume, schedules the virtual machine, and it is now running with an IP address.
 
-00:01:02.560 --> 00:01:06.991
+00:01:01.160 --> 00:01:05.591
 The virtual machine is ready. Next, you open its console.

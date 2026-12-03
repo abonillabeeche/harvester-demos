@@ -1,43 +1,43 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:07.440
+00:00:00.000 --> 00:00:07.160
 Add a second network interface to a running virtual machine. SUSE Virtualization plugs it in without a restart.
 
-00:00:07.440 --> 00:00:12.140
+00:00:07.160 --> 00:00:11.860
 The virtual machine is running. Open its action menu,
 
-00:00:12.140 --> 00:00:14.980
+00:00:11.860 --> 00:00:14.700
 and select Edit Config.
 
-00:00:14.980 --> 00:00:17.770
+00:00:14.700 --> 00:00:17.490
 Open the Networks tab.
 
-00:00:17.770 --> 00:00:25.310
+00:00:17.490 --> 00:00:25.030
 The virtual machine has one interface, on the management network. You cannot change it while the machine runs.
 
-00:00:25.310 --> 00:00:27.950
+00:00:25.030 --> 00:00:27.670
 Select Add Network.
 
-00:00:27.950 --> 00:00:32.240
+00:00:27.670 --> 00:00:31.960
 Choose the VLAN network for the new interface.
 
-00:00:32.240 --> 00:00:38.390
+00:00:31.960 --> 00:00:38.110
 Keep the bridge type and the virtio model. Hot-plugging works with bridge interfaces.
 
-00:00:38.390 --> 00:00:40.820
+00:00:38.110 --> 00:00:40.540
 Select Save.
 
-00:00:40.820 --> 00:00:48.770
+00:00:40.540 --> 00:00:48.490
 SUSE Virtualization offers to restart the virtual machine. A new network interface does not need a restart.
 
-00:00:48.770 --> 00:00:54.360
+00:00:48.490 --> 00:00:54.080
 Select Save, not Save and Restart.
 
-00:00:54.360 --> 00:00:58.110
+00:00:54.080 --> 00:00:57.830
 Open the virtual machine's Networks tab.
 
-00:00:58.110 --> 00:01:05.790
+00:00:57.830 --> 00:01:05.510
 The virtual machine never stopped, and it now has a second interface on the VLAN network.
 
-00:01:05.790 --> 00:01:12.876
+00:01:05.510 --> 00:01:12.603
 You added a network interface without downtime. Next, you set up a dedicated network for live migration.

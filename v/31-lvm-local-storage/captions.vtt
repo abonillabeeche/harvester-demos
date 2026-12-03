@@ -39,86 +39,86 @@ Name the volume group demo-vg,
 00:01:03.420 --> 00:01:05.790
 and select Create.
 
-00:01:05.790 --> 00:01:12.410
+00:01:05.790 --> 00:01:12.810
 Select Save. SUSE Virtualization adds the disk to the new volume group.
 
-00:01:12.410 --> 00:01:14.940
+00:01:12.810 --> 00:01:15.340
 Open the host,
 
-00:01:14.940 --> 00:01:17.590
+00:01:15.340 --> 00:01:17.990
 and its Storage tab.
 
-00:01:17.590 --> 00:01:26.520
+00:01:17.990 --> 00:01:26.920
 The disk /dev/sdc is now provisioned with LVM. Next, create a storage class on the volume group.
 
-00:01:26.520 --> 00:01:30.470
+00:01:26.920 --> 00:01:30.880
 On the Storage Classes page, select Create.
 
-00:01:30.470 --> 00:01:33.320
+00:01:30.880 --> 00:01:33.720
 Name it demo-lvm.
 
-00:01:33.320 --> 00:01:37.050
+00:01:33.720 --> 00:01:37.450
 Choose the LVM provisioner.
 
-00:01:37.050 --> 00:01:45.440
+00:01:37.450 --> 00:01:45.850
 LVM volumes are local, so the class is tied to one host. Choose node p5820,
 
-00:01:45.440 --> 00:01:49.220
+00:01:45.850 --> 00:01:49.630
 and the volume group demo-vg.
 
-00:01:49.220 --> 00:01:57.430
+00:01:49.630 --> 00:01:57.830
 Keep the volume group type dm-thin. Thin volumes allocate space on write and support snapshots and clones.
 
-00:01:57.430 --> 00:01:59.890
+00:01:57.830 --> 00:02:00.300
 Select Create.
 
-00:01:59.890 --> 00:02:04.310
+00:02:00.300 --> 00:02:04.710
 The new storage class uses the LVM provisioner.
 
-00:02:04.310 --> 00:02:11.560
+00:02:04.710 --> 00:02:11.960
 Now create a virtual machine that uses it. On the Virtual Machines page, select Create.
 
-00:02:11.560 --> 00:02:15.060
+00:02:11.960 --> 00:02:15.460
 Choose the namespace demo,
 
-00:02:15.060 --> 00:02:17.840
+00:02:15.460 --> 00:02:18.250
 and name it demo-lvm-vm.
 
-00:02:17.840 --> 00:02:20.250
+00:02:18.250 --> 00:02:20.650
 Give it one CPU
 
-00:02:20.250 --> 00:02:22.840
+00:02:20.650 --> 00:02:23.250
 and two gigabytes of memory.
 
-00:02:22.840 --> 00:02:25.300
+00:02:23.250 --> 00:02:25.700
 On the Volumes tab,
 
-00:02:25.300 --> 00:02:29.900
+00:02:25.700 --> 00:02:30.300
 pick the openSUSE Leap image for the root disk.
 
-00:02:29.900 --> 00:02:33.410
+00:02:30.300 --> 00:02:33.810
 Then select Add Volume for a second disk.
 
-00:02:33.410 --> 00:02:37.810
+00:02:33.810 --> 00:02:38.220
 Set its storage class to demo-lvm,
 
-00:02:37.810 --> 00:02:40.440
+00:02:38.220 --> 00:02:40.850
 and its size to two gigabytes.
 
-00:02:40.440 --> 00:02:44.510
+00:02:40.850 --> 00:02:44.910
 Select Create.
 
-00:02:44.510 --> 00:02:52.210
+00:02:44.910 --> 00:02:52.620
 The virtual machine is scheduled on host p5820, where the volume group lives, and it is running.
 
-00:02:52.210 --> 00:02:55.100
+00:02:52.620 --> 00:02:55.510
 Open the virtual machine,
 
-00:02:55.100 --> 00:02:57.830
+00:02:55.510 --> 00:02:58.240
 and its Volumes tab.
 
-00:02:57.830 --> 00:03:08.410
+00:02:58.240 --> 00:03:08.810
 Below the root disk, the two gigabyte data volume comes from demo-lvm, a thin logical volume on the local disk.
 
-00:03:08.410 --> 00:03:15.401
+00:03:08.810 --> 00:03:15.801
 The virtual machine runs with a local LVM volume. Next, you monitor virtual machine metrics.
