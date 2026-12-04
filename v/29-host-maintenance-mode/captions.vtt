@@ -45,5 +45,5 @@ and select Disable Maintenance Mode.
 00:01:11.500 --> 00:01:20.500
 ser5-purple is Active again and accepts new workloads. The virtual machine stays on its new host.
 
-00:01:20.500 --> 00:01:27.998
+00:01:20.500 --> 00:01:29.831
 The host went into maintenance and came back while the virtual machine kept running. Next, you pass a GPU through to a virtual machine.

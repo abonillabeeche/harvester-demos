@@ -27,14 +27,14 @@ Select Save.
 00:00:58.290 --> 00:01:01.410
 Open the console of demo-web.
 
-00:01:04.230 --> 00:01:08.010
+00:01:04.230 --> 00:01:08.370
 Log in as sles, with the password that cloud-init set.
 
-00:01:10.610 --> 00:01:17.250
+00:01:10.970 --> 00:01:17.610
 Request the app tier, then the database.
 
-00:01:17.250 --> 00:01:26.130
+00:01:17.610 --> 00:01:26.490
 The app tier answers, and the database request times out. The VPC router drops it before it reaches the database subnet.
 
-00:01:26.130 --> 00:01:33.542
+00:01:26.490 --> 00:01:33.902
 One policy route on the VPC router keeps the web tier away from the database, while the rest of the VPC routes as before.

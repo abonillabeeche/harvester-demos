@@ -78,14 +78,14 @@ and demo-db got 10.230.3.10 in the database subnet.
 00:02:15.640 --> 00:02:19.540
 Open the console of demo-web in WebVNC.
 
-00:02:22.860 --> 00:02:26.640
+00:02:22.860 --> 00:02:27.000
 Log in as sles, with the password that cloud-init set.
 
-00:02:29.240 --> 00:02:36.510
+00:02:29.600 --> 00:02:36.870
 Ping demo-db, and request the page on its port 5432.
 
-00:02:36.510 --> 00:02:49.550
+00:02:36.870 --> 00:02:49.910
 Both answer. Subnets in the same VPC route to each other through the VPC router, with no extra configuration. That is convenient, but every tier also reaches the database.
 
-00:02:49.550 --> 00:02:57.315
+00:02:49.910 --> 00:02:57.675
 One VPC now holds three subnets, and its router connects them. Next, you make the database subnet private.

@@ -1,67 +1,172 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:13.850
-How big can one virtual machine get? You create the largest virtual machine a single ARM64 host in SUSE Virtualization accepts: 512 virtual CPUs and 160 gigabytes of memory.
+00:00:00.000 --> 00:00:14.330
+How big can one virtual machine get? You create the largest virtual machine that one ARM64 host in SUSE Virtualization accepts: 512 virtual CPUs and 160 gigabytes of memory.
 
-00:00:13.850 --> 00:00:22.540
+00:00:14.330 --> 00:00:23.020
 Each host in this cluster is an Ampere Altra server with one hundred sixty cores and about one hundred twenty gigabytes of allocatable memory.
 
-00:00:22.540 --> 00:00:24.800
+00:00:23.020 --> 00:00:25.280
 Go to Virtual Machines
 
-00:00:24.800 --> 00:00:35.000
+00:00:25.280 --> 00:00:35.480
 and select Create.
 
-00:00:35.000 --> 00:00:37.730
+00:00:35.480 --> 00:00:38.210
 Choose the namespace
 
-00:00:37.730 --> 00:00:39.390
+00:00:38.210 --> 00:00:39.870
 and a name.
 
-00:00:39.390 --> 00:00:47.290
+00:00:39.870 --> 00:00:47.770
 Enter five hundred twelve CPUs. That is the hard ceiling of the ARM64 virt machine type, even on a host with fewer cores.
 
-00:00:47.290 --> 00:00:52.430
+00:00:47.770 --> 00:00:52.910
 Enter one hundred sixty gigabytes of memory, more than the host can allocate.
 
-00:00:52.430 --> 00:00:59.970
+00:00:52.910 --> 00:01:00.450
 Memory is admitted against node allocatable times the memory overcommit ratio, one hundred fifty percent by default.
 
-00:00:59.970 --> 00:01:06.470
+00:01:00.450 --> 00:01:06.950
 So the virtual machine requests about one hundred seven gigabytes, plus its overhead, which still fits on one host.
 
-00:01:06.470 --> 00:01:08.310
+00:01:06.950 --> 00:01:08.790
 On the Volumes tab,
 
-00:01:08.310 --> 00:01:13.810
+00:01:08.790 --> 00:01:14.290
 select the openSUSE Leap ARM64 cloud image.
 
-00:01:13.810 --> 00:01:15.840
+00:01:14.290 --> 00:01:16.320
 On Advanced Options,
 
-00:01:15.840 --> 00:01:21.470
+00:01:16.320 --> 00:01:21.950
 select a cloud configuration template that creates a demo user with a console password.
 
-00:01:21.470 --> 00:01:25.100
+00:01:21.950 --> 00:01:25.580
 Select Create.
 
-00:01:25.100 --> 00:01:32.440
+00:01:25.580 --> 00:01:32.920
 The virtual machine is running with five hundred twelve CPUs and one hundred sixty gigabytes, on a single host.
 
-00:01:32.440 --> 00:01:36.150
+00:01:32.920 --> 00:01:36.630
 The guest has finished booting. Open its console.
 
-00:01:39.450 --> 00:01:41.830
+00:01:39.930 --> 00:01:42.310
 Log in as the demo user
 
-00:01:41.830 --> 00:01:46.900
+00:01:42.310 --> 00:01:47.380
 and the password from the template.
 
-00:01:46.900 --> 00:01:51.610
+00:01:47.380 --> 00:01:52.090
 Check the processor count and the memory.
 
-00:01:51.610 --> 00:01:58.810
+00:01:52.090 --> 00:01:59.290
 The guest reports five hundred twelve processors and about one hundred sixty gigabytes of memory.
 
-00:01:58.810 --> 00:02:14.892
+00:01:59.290 --> 00:02:11.750
+Part two runs on a single x86 host. You raise the overcommit ratios, then boot one virtual machine with one thousand twenty-four CPUs and another with eight terabytes of memory.
+
+00:02:11.750 --> 00:02:20.490
+This host is a Dell PowerEdge R640 with ninety-six CPU threads and about six hundred twenty-six gigabytes of allocatable memory.
+
+00:02:20.490 --> 00:02:26.950
+In Advanced, Settings, open the action menu of overcommit-config, which still holds the defaults,
+
+00:02:26.950 --> 00:02:31.700
+and select Edit Setting to change how much the scheduler may promise.
+
+00:02:31.700 --> 00:02:40.850
+The scheduler reserves the CPU count divided by the ratio. Raise CPU to two thousand percent, so a thousand-CPU VM reserves about fifty-one cores.
+
+00:02:40.850 --> 00:02:46.790
+Raise memory to fifteen hundred percent, so eight terabytes reserve about five hundred forty-six gigabytes.
+
+00:02:46.790 --> 00:02:50.770
+Select Save to apply the new ratios.
+
+00:02:50.770 --> 00:02:55.970
+Now go to Virtual Machines and select Create for the first virtual machine.
+
+00:02:57.970 --> 00:03:00.990
+Choose the demo namespace
+
+00:03:00.990 --> 00:03:05.370
+and name it demo-largest-cpu.
+
+00:03:05.370 --> 00:03:13.710
+Enter one thousand twenty-four CPUs. Unlike ARM64, the x86 machine type has no five hundred twelve CPU wall.
+
+00:03:13.710 --> 00:03:19.260
+Give it sixteen gigabytes of memory, and keep the default CPU model and BIOS firmware.
+
+00:03:20.920 --> 00:03:28.570
+On the Volumes tab, select the SLES sixteen minimal cloud image on LVM thin storage.
+
+00:03:30.270 --> 00:03:37.370
+On Advanced Options, select a cloud configuration template that creates a demo user with a console password.
+
+00:03:37.370 --> 00:03:41.630
+Select Create to submit the first virtual machine.
+
+00:03:41.630 --> 00:03:49.550
+Select Create again for the second virtual machine. In this lab, UEFI firmware did not start with a thousand CPUs.
+
+00:03:51.940 --> 00:03:56.130
+In the demo namespace, name it demo-largest-mem.
+
+00:03:56.130 --> 00:03:59.190
+Sixteen CPUs are enough for this one.
+
+00:03:59.190 --> 00:04:04.450
+Enter eight thousand one hundred ninety-two gigabytes, which is eight terabytes of memory.
+
+00:04:04.450 --> 00:04:12.260
+Above about one terabyte, the default CPU model's address width is too narrow, so choose host-passthrough.
+
+00:04:12.260 --> 00:04:19.120
+Also select Booting in EFI mode. Legacy BIOS can hang while it builds a multi-terabyte memory map.
+
+00:04:20.770 --> 00:04:25.350
+Select the same SLES image on the Volumes tab,
+
+00:04:27.000 --> 00:04:31.150
+and the same login template on Advanced Options.
+
+00:04:31.150 --> 00:04:37.740
+Select Create to submit the second virtual machine.
+
+00:04:37.740 --> 00:04:45.120
+Both virtual machines are running on the one host. The guests need a few minutes to initialize.
+
+00:04:45.120 --> 00:04:49.940
+The guest of demo-largest-cpu has finished booting. Open its console.
+
+00:04:53.210 --> 00:04:55.600
+Log in as the demo user
+
+00:04:55.600 --> 00:05:00.780
+with the password from the template.
+
+00:05:00.780 --> 00:05:05.490
+Check the processor count and the memory.
+
+00:05:05.490 --> 00:05:11.020
+The guest reports one thousand twenty-four processors on a host with ninety-six threads.
+
+00:05:11.020 --> 00:05:16.080
+The guest of demo-largest-mem has finished booting. Open its console.
+
+00:05:19.320 --> 00:05:21.710
+Log in as the demo user
+
+00:05:21.710 --> 00:05:26.890
+with the password from the template.
+
+00:05:26.890 --> 00:05:31.320
+Run the same check in this guest.
+
+00:05:31.320 --> 00:05:38.880
+This guest reports about eight terabytes of memory, on a host with seven hundred fifty-four gigabytes of RAM.
+
+00:05:38.880 --> 00:05:55.160
 Only a fraction of that memory can ever be backed by real RAM, and those CPUs share ninety-six threads, so treat these values as limits to know, not a sizing target. Next, you pack many small virtual machines onto one host.

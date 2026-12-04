@@ -1,148 +1,148 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:10.060
+00:00:00.000 --> 00:00:11.300
 Create two virtual private clouds with DHCP-enabled subnets on SUSE Virtualization, peer them, and check that virtual machines in each VPC reach each other.
 
-00:00:10.060 --> 00:00:17.130
+00:00:11.300 --> 00:00:18.370
 The Virtual Private Cloud page lists the VPCs and their subnets. Select Create to add the first VPC.
 
-00:00:17.130 --> 00:00:23.400
+00:00:18.370 --> 00:00:24.640
 Name it demo-vpc-a. Routes and peerings come later, so leave the tabs empty for now.
 
-00:00:23.400 --> 00:00:26.620
+00:00:24.640 --> 00:00:27.860
 Then select Create to save the VPC.
 
-00:00:26.620 --> 00:00:31.390
+00:00:27.860 --> 00:00:32.630
 In the demo-vpc-a group, select Create Subnet.
 
-00:00:31.390 --> 00:00:34.180
+00:00:32.630 --> 00:00:35.420
 Name the subnet demo-subnet-a.
 
-00:00:34.180 --> 00:00:39.060
+00:00:35.420 --> 00:00:40.300
 Use the CIDR block 10.210.1.0/24.
 
-00:00:39.060 --> 00:00:47.160
+00:00:40.300 --> 00:00:48.400
 As the provider, select the overlay network demo-net-a. The VPC is already set to demo-vpc-a.
 
-00:00:47.160 --> 00:00:51.910
+00:00:48.400 --> 00:00:53.150
 Set the gateway IP to 10.210.1.1.
 
-00:00:51.910 --> 00:00:58.930
+00:00:53.150 --> 00:01:00.170
 Enable DHCP, so that virtual machines on this subnet get an address and a default route automatically.
 
-00:00:58.930 --> 00:01:02.180
+00:01:00.170 --> 00:01:03.420
 Select Create to save the subnet.
 
-00:01:02.180 --> 00:01:07.100
+00:01:03.420 --> 00:01:08.340
 Now create the second VPC, which points its peering at the first one.
 
-00:01:07.100 --> 00:01:09.960
+00:01:08.340 --> 00:01:11.200
 Name it demo-vpc-b.
 
-00:01:09.960 --> 00:01:13.220
+00:01:11.200 --> 00:01:14.460
 Open the VPC Peerings tab and add a peering.
 
-00:01:13.220 --> 00:01:17.400
+00:01:14.460 --> 00:01:18.640
 Each side of a peering gets a connect address from a small link network.
 
-00:01:17.400 --> 00:01:26.700
+00:01:18.640 --> 00:01:27.940
 Enter the local connect IP, 169.254.210.2/30, for demo-vpc-b's end of the link.
 
-00:01:26.700 --> 00:01:30.790
+00:01:27.940 --> 00:01:32.030
 As the remote VPC, select demo-vpc-a.
 
-00:01:30.790 --> 00:01:36.730
+00:01:32.030 --> 00:01:37.970
 The peering alone carries no traffic. On the Static Routes tab, add a route to the other VPC.
 
-00:01:36.730 --> 00:01:40.600
+00:01:37.970 --> 00:01:41.840
 The route sends traffic for demo-subnet-a across the link.
 
-00:01:40.600 --> 00:01:48.060
+00:01:41.840 --> 00:01:49.300
 Enter the destination, demo-subnet-a's CIDR block, 10.210.1.0/24,
 
-00:01:48.060 --> 00:01:56.010
+00:01:49.300 --> 00:01:57.250
 and the next hop, 169.254.210.1, which is demo-vpc-a's end of the peering.
 
-00:01:56.010 --> 00:02:00.880
+00:01:57.250 --> 00:02:02.120
 Select Create to save demo-vpc-b with its peering and route.
 
-00:02:00.880 --> 00:02:07.050
+00:02:02.120 --> 00:02:08.290
 Add a subnet to demo-vpc-b the same way. Select Create Subnet in its group.
 
-00:02:07.050 --> 00:02:09.840
+00:02:08.290 --> 00:02:11.080
 Name it demo-subnet-b,
 
-00:02:09.840 --> 00:02:14.380
+00:02:11.080 --> 00:02:15.620
 with the CIDR block 10.210.2.0/24,
 
-00:02:14.380 --> 00:02:18.300
+00:02:15.620 --> 00:02:19.540
 the overlay network demo-net-b as the provider,
 
-00:02:18.300 --> 00:02:22.160
+00:02:19.540 --> 00:02:23.400
 and the gateway IP 10.210.2.1.
 
-00:02:22.160 --> 00:02:25.700
+00:02:23.400 --> 00:02:26.940
 Enable DHCP here as well, then save.
 
-00:02:25.700 --> 00:02:29.310
+00:02:26.940 --> 00:02:30.550
 Select Create to save demo-subnet-b.
 
-00:02:29.310 --> 00:02:34.930
+00:02:30.550 --> 00:02:36.170
 A peering needs both sides. Open the action menu of demo-vpc-a,
 
-00:02:34.930 --> 00:02:39.070
+00:02:36.170 --> 00:02:40.310
 and select Edit Config to add the matching peering.
 
-00:02:39.070 --> 00:02:43.020
+00:02:40.310 --> 00:02:44.260
 On the VPC Peerings tab, add the other end of the link.
 
-00:02:43.020 --> 00:02:46.710
+00:02:44.260 --> 00:02:47.950
 This side uses the first address of the same link network.
 
-00:02:46.710 --> 00:02:54.100
+00:02:47.950 --> 00:02:55.340
 Enter 169.254.210.1/30 as the local connect IP,
 
-00:02:54.100 --> 00:02:58.400
+00:02:55.340 --> 00:02:59.640
 and select demo-vpc-b as the remote VPC.
 
-00:02:58.400 --> 00:03:01.510
+00:02:59.640 --> 00:03:02.750
 Then add the route back on the Static Routes tab.
 
-00:03:01.510 --> 00:03:05.530
+00:03:02.750 --> 00:03:06.770
 This route sends traffic for demo-subnet-b across the link.
 
-00:03:05.530 --> 00:03:10.790
+00:03:06.770 --> 00:03:12.030
 The destination is 10.210.2.0/24,
 
-00:03:10.790 --> 00:03:17.850
+00:03:12.030 --> 00:03:19.090
 and the next hop is demo-vpc-b's connect IP, 169.254.210.2.
 
-00:03:17.850 --> 00:03:23.800
+00:03:19.090 --> 00:03:25.040
 Select Save to apply the peering and the route.
 
-00:03:23.800 --> 00:03:31.940
+00:03:25.040 --> 00:03:33.180
 To test the peering, two small virtual machines were attached, demo-vm-a to demo-net-a and demo-vm-b to demo-net-b.
 
-00:03:31.940 --> 00:03:38.680
+00:03:33.180 --> 00:03:39.920
 demo-vm-a got 10.210.1.2 from demo-subnet-a's DHCP service,
 
-00:03:38.680 --> 00:03:46.430
+00:03:39.920 --> 00:03:47.670
 and demo-vm-b got 10.210.2.2 from demo-subnet-b. Nobody configured either address by hand.
 
-00:03:46.430 --> 00:03:50.460
+00:03:47.670 --> 00:03:51.700
 Open the console of demo-vm-a in WebVNC.
 
-00:03:53.550 --> 00:03:57.330
+00:03:54.790 --> 00:03:58.930
 Log in as sles, with the password that cloud-init set.
 
-00:03:59.930 --> 00:04:07.400
+00:04:01.530 --> 00:04:09.000
 The address and the default route through 10.210.1.1 both came from DHCP.
 
-00:04:07.400 --> 00:04:18.060
+00:04:09.000 --> 00:04:19.660
 Now ping demo-vm-b, 10.210.2.2, in the other VPC.
 
-00:04:18.060 --> 00:04:27.550
+00:04:19.660 --> 00:04:29.150
 The replies arrive. Traffic leaves through demo-vpc-a's router, crosses the peering, and reaches demo-vpc-b.
 
-00:04:27.550 --> 00:04:37.957
+00:04:29.150 --> 00:04:39.557
 The two VPCs stay isolated from everything else, but their subnets now reach each other through the peering. Next, you isolate virtual machines with microsegmentation.

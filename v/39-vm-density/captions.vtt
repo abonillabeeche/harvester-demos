@@ -1,79 +1,79 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:09.790
+00:00:00.000 --> 00:00:09.470
 Raise the overcommit ratios in SUSE Virtualization and add tiny virtual machines in batches of ten until a single host refuses to take more.
 
-00:00:09.790 --> 00:00:18.260
+00:00:09.470 --> 00:00:17.940
 In Advanced, Settings, overcommit-config sets how much CPU, memory, and storage the scheduler may promise beyond physical capacity.
 
-00:00:18.260 --> 00:00:23.040
+00:00:17.940 --> 00:00:22.720
 Open its action menu and select Edit Setting to change the defaults.
 
-00:00:25.120 --> 00:00:29.550
+00:00:24.800 --> 00:00:29.230
 For this demo, raise CPU from one thousand to two thousand percent,
 
-00:00:29.550 --> 00:00:36.220
+00:00:29.230 --> 00:00:35.900
 and memory from one hundred fifty to four hundred percent, so each small virtual machine reserves very little.
 
-00:00:36.220 --> 00:00:40.200
+00:00:35.900 --> 00:00:39.880
 Select Save to apply the new ratios.
 
-00:00:40.200 --> 00:00:44.130
+00:00:39.880 --> 00:00:43.810
 Now go to Virtual Machines and select Create.
 
-00:00:46.140 --> 00:00:51.330
+00:00:45.820 --> 00:00:51.010
 Select Multiple Instance to create several virtual machines from one form.
 
-00:00:51.330 --> 00:00:54.500
+00:00:51.010 --> 00:00:54.180
 Choose the demo namespace,
 
-00:00:54.500 --> 00:00:57.650
+00:00:54.180 --> 00:00:57.330
 the name prefix demo-dense,
 
-00:00:57.650 --> 00:01:01.480
+00:00:57.330 --> 00:01:01.160
 and a count of ten, the most the form creates at once.
 
-00:01:01.480 --> 00:01:05.020
+00:01:01.160 --> 00:01:04.700
 Give each virtual machine one CPU
 
-00:01:05.020 --> 00:01:07.520
+00:01:04.700 --> 00:01:07.200
 and one gigabyte of memory.
 
-00:01:07.520 --> 00:01:09.330
+00:01:07.200 --> 00:01:09.010
 On the Volumes tab,
 
-00:01:09.330 --> 00:01:18.030
+00:01:09.010 --> 00:01:17.710
 select the small SLES sixteen minimal image. Its LVM thin storage clones each root disk from a snapshot in seconds.
 
-00:01:18.030 --> 00:01:23.890
+00:01:17.710 --> 00:01:23.570
 The Networks tab keeps the default management network, so no addresses come from the lab DHCP pool.
 
-00:01:23.890 --> 00:01:31.390
+00:01:23.570 --> 00:01:31.070
 Select Create. The form creates the ten virtual machines one after another.
 
-00:01:31.390 --> 00:01:34.290
+00:01:31.070 --> 00:01:33.970
 The first ten virtual machines are running.
 
-00:01:34.290 --> 00:01:40.680
+00:01:33.970 --> 00:01:40.360
 Repeat the form for batch two, with the prefix demo-dense-b and the same tiny settings.
 
-00:01:59.140 --> 00:02:05.880
+00:01:58.820 --> 00:02:05.560
 Twenty virtual machines are running. From here on, the video cuts between batches.
 
-00:02:05.880 --> 00:02:14.660
+00:02:05.560 --> 00:02:14.340
 Cut. Two more batches of ten, created off camera with the same settings: forty virtual machines are running.
 
-00:02:14.660 --> 00:02:22.010
+00:02:14.340 --> 00:02:21.690
 Cut again. After two more batches, sixty small virtual machines are running on this one host.
 
-00:02:22.010 --> 00:02:27.870
+00:02:21.690 --> 00:02:27.550
 Cut. In the seventh batch, eight virtual machines start, but the host refuses the other two.
 
-00:02:27.870 --> 00:02:34.810
+00:02:27.550 --> 00:02:34.490
 Their pods are rejected for too many pods. Each virtual machine runs in its own pod, and the host allows two hundred.
 
-00:02:34.810 --> 00:02:43.220
+00:02:34.490 --> 00:02:42.900
 The final count is sixty-eight running virtual machines. The pod limit, not CPU or memory, stopped this host.
 
-00:02:43.220 --> 00:02:52.768
+00:02:42.900 --> 00:02:52.461
 Overcommit lets a host admit many small virtual machines, at the cost of contention under load. Check the pod limit too, and restore the default ratios when you finish testing.

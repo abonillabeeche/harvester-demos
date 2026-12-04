@@ -1,43 +1,43 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:09.270
+00:00:00.000 --> 00:00:10.230
 Chat with the model that vLLM serves on the GPU cluster, then follow the GPU and vLLM metrics of that work in SUSE Observability.
 
-00:00:09.270 --> 00:00:14.690
+00:00:10.230 --> 00:00:15.650
 Open WebUI from the SUSE AI stack greets you with its release notes. Close them.
 
-00:00:14.690 --> 00:00:23.470
+00:00:15.650 --> 00:00:24.950
 Open WebUI runs on demo-ai and talks to the vLLM router. The model it offers is Qwen 2.5 0.5B Instruct.
 
-00:00:23.470 --> 00:00:28.580
+00:00:24.950 --> 00:00:30.060
 Ask the model a question and press Enter.
 
-00:00:28.580 --> 00:00:36.050
+00:00:30.060 --> 00:00:37.530
 vLLM generates the answer on the NVIDIA T400 that SUSE Virtualization passes through to the GPU worker.
 
-00:00:36.050 --> 00:00:39.920
+00:00:37.530 --> 00:00:41.400
 Send a second, longer prompt to give the GPU more work.
 
-00:00:39.920 --> 00:00:48.300
+00:00:41.400 --> 00:00:49.780
 The second answer streams in the same way.
 
-00:00:48.300 --> 00:01:02.110
+00:00:49.780 --> 00:01:01.110
 An OpenTelemetry Collector on demo-ai sends vLLM and GPU metrics to SUSE Observability. Under SUSE AI, the vLLM engine of demo-ai is listed.
 
-00:01:02.110 --> 00:01:09.250
+00:01:01.110 --> 00:01:08.530
 In the metrics explorer, query the GPU memory in use that the NVIDIA DCGM exporter reports for demo-ai.
 
-00:01:12.970 --> 00:01:16.260
+00:01:12.250 --> 00:01:15.540
 Narrow the time range to the last fifteen minutes.
 
-00:01:18.010 --> 00:01:24.630
+00:01:17.290 --> 00:01:24.390
 vLLM keeps a little over three of the T400's four gigabytes in use, for the model weights and its KV cache.
 
-00:01:24.630 --> 00:01:28.780
+00:01:24.390 --> 00:01:29.690
 Now query vLLM's own metric, the generated tokens per second.
 
-00:01:32.030 --> 00:01:40.060
+00:01:32.940 --> 00:01:40.970
 The token rate rises while the model generates the answers you just sent, and falls back to zero when it is idle.
 
-00:01:40.060 --> 00:01:50.075
+00:01:40.970 --> 00:01:51.011
 The model answers from the passed-through GPU, and SUSE Observability shows the GPU and vLLM metrics. Next, you add a GPU worker.

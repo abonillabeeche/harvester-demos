@@ -132,17 +132,17 @@ Open its console,
 00:03:48.750 --> 00:03:52.510
 in WebVNC.
 
-00:03:52.510 --> 00:03:55.250
+00:03:52.510 --> 00:03:54.680
 Log in as sles,
 
-00:03:55.250 --> 00:03:59.180
+00:03:54.680 --> 00:03:58.610
 with the password that cloud-init set.
 
-00:03:59.180 --> 00:04:09.140
+00:03:58.610 --> 00:04:08.570
 Ping a public address on the internet, 8.8.8.8.
 
-00:04:09.140 --> 00:04:19.290
+00:04:08.570 --> 00:04:18.720
 The replies arrive. Traffic leaves the VPC through demo-gw, with demo-eip as its source address.
 
-00:04:19.290 --> 00:04:28.275
+00:04:18.720 --> 00:04:27.708
 The virtual machine in demo-vpc reaches the internet through the NAT gateway. Next, you manage hosts out of band.

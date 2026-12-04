@@ -21,35 +21,35 @@ In the benchmark, it reached about 21,000 random-write IOPS, with live migration
 00:00:42.160 --> 00:00:46.170
 Go back to the list and open fsxn-iscsi.
 
-00:00:48.360 --> 00:00:57.190
+00:00:48.360 --> 00:00:57.620
 The NetApp Trident driver creates iSCSI volumes on Amazon FSx for NetApp ONTAP, a Multi-AZ file system, with backend ontap-san.
 
-00:00:57.190 --> 00:01:06.330
+00:00:57.620 --> 00:01:06.770
 It was the fastest tier, about 28,000 IOPS and the best database result, and its shared block volumes live-migrate across zones.
 
-00:01:06.330 --> 00:01:10.400
+00:01:06.770 --> 00:01:10.840
 Go back once more and open ebs-gp3.
 
-00:01:12.440 --> 00:01:22.230
+00:01:12.880 --> 00:01:22.670
 The Amazon EBS driver creates gp3 volumes with 3,000 provisioned IOPS and 125 megabytes per second, and that is the ceiling.
 
-00:01:22.230 --> 00:01:31.610
+00:01:22.670 --> 00:01:32.050
 On Customize, the volume is provisioned only when a virtual machine uses it. It stays in that zone and attaches to one host, so no live migration.
 
-00:01:31.610 --> 00:01:34.930
+00:01:32.050 --> 00:01:35.360
 Finally, go back and open the efs class.
 
-00:01:36.940 --> 00:01:44.440
+00:01:37.370 --> 00:01:44.880
 The Amazon EFS driver creates an access point per volume on one elastic file system, shared by every host.
 
-00:01:44.440 --> 00:01:52.220
+00:01:44.880 --> 00:01:52.660
 Sync writes took almost nine milliseconds, so keep EFS for shared files and low-traffic disks, not busy virtual machines.
 
-00:01:52.220 --> 00:01:58.110
+00:01:52.660 --> 00:01:58.550
 When you create a volume or a virtual machine disk, you pick the tier from the Storage Class list.
 
-00:01:58.110 --> 00:02:03.380
+00:01:58.550 --> 00:02:03.810
 All four AWS tiers appear here, next to the Longhorn classes.
 
-00:02:03.380 --> 00:02:16.585
+00:02:03.810 --> 00:02:18.532
 Use lhv2-nvme or fsxn-iscsi for most virtual machine disks, ebs-gp3 for pinned single-zone disks, and efs for shared files. Next, you add instance-store NVMe to Longhorn V2.
